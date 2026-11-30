@@ -12,6 +12,9 @@ require_once __DIR__ . '/Service/LanguageProvider.php';
 require_once __DIR__ . '/Service/PuzzleDataProvider.php';
 
 $puzzleData = require __DIR__ . '/data/puzzle/PuzzleData.php';
+$puzzleVariants = require __DIR__ . '/data/puzzle/PuzzleVariants.php';
+
+$puzzleData = array_merge($puzzleData, $puzzleVariants);
 
 $languagesConfig = [
     'default_lang' => DEFAULT_LANG,
