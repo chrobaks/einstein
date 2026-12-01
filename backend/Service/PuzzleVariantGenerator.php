@@ -1,56 +1,54 @@
 <?php
 
+declare(strict_types=1);
+
 namespace backend\Service;
 
 final class PuzzleVariantGenerator
 {
-    private array $generateData;
-    private int $numberOfVariants;
+    private array $masterData;
+    private array $variantSettings;
     private bool $shuffleClueOrder;
 
-    public function __construct(array $generateData, int $numberOfVariants, bool $shuffleClueOrder = false)
+    public function __construct(array $generateData, bool $shuffleClueOrder = false)
     {
-        $this->generateData = $generateData;
-        $this->numberOfVariants = $numberOfVariants;
+        $this->masterData = $generateData['masterData'] ?? [];
+        $this->variantSettings = $generateData['variantSettings'] ?? [];
         $this->shuffleClueOrder = $shuffleClueOrder;
     }
 
-    public function createPuzzleVariants ():void
+    /**
+     * Create every non-identity variant for the selected categories.
+     *
+     * Each requested category is shifted through all its available values.
+     * All combinations of shifts are created when multiple categories are
+     * selected. Non-selected categories retain their original values.
+     *
+     * @param string[] $categories Category keys, such as "nationalities".
+     * @return array{puzzleVariants: array, solutionVariants: array}
+     */
+    public function createPuzzleVariants(array $categories): array
     {
-        $allPuzzleVariants   = [];
-        $allSolutionVariants = [];
-        $seenSignatures      = [];
-        $defaultBuilt = $this->buildVariant($this->getIdentityMap());
-        $allPuzzleVariants['default']   = $defaultBuilt['puzzle'];
-        $allSolutionVariants['default'] = $defaultBuilt['solution'];
-        $seenSignatures[json_encode($defaultBuilt['solution'])] = true;
+        $this->validateMasterData();
+        $this->validateCategories($categories);
 
-        $count = 1;
+        $puzzleVariants = [];
+        $solutionVariants = [];
 
-        while ($count <= $this->numberOfVariants) {
-            $randomMap = [
-                'nationalities' => $this->createCategoryMapping(array_keys($this->generateData['dictionary']['nationalities'])),
-                'colors'        => $this->createCategoryMapping(array_keys($this->generateData['dictionary']['colors'])),
-                'animals'       => array_merge($this->createCategoryMapping(array_keys($this->generateData['dictionary']['animals'])), ['fisch' => 'fisch']),
-                'drinks'        => $this->createCategoryMapping(array_keys($this->generateData['dictionary']['drinks'])),
-                'sports'        => $this->createCategoryMapping(array_keys($this->generateData['dictionary']['sports'])),
-            ];
+        $variantMaps = $this->getVariantMaps($categories);
+        $variantNumber = 1;
 
-            $built     = $this->buildVariant($randomMap);
-            $signature = json_encode($built['solution']);
-
-            // Sicherstellen, dass keine Variante doppelt vorkommt
-            if (isset($seenSignatures[$signature])) {
-                continue;
-            }
-
-            $seenSignatures[$signature] = true;
-            $variantId = sprintf('v_%03d', $count);
-
-            $allPuzzleVariants[$variantId]   = $built['puzzle'];
-            $allSolutionVariants[$variantId] = $built['solution'];
-            $count++;
+        foreach ($variantMaps as $map) {
+            $built = $this->buildVariant($map);
+            $variantId = sprintf('variant_%03d', $variantNumber++);
+            $puzzleVariants[$variantId] = $built['puzzle'];
+            $solutionVariants[$variantId] = $built['solution'];
         }
+
+        return [
+            'puzzleVariants' => $puzzleVariants,
+            'solutionVariants' => $solutionVariants,
+        ];
     }
 
     public function setShuffleClueOrder (bool $shuffleClueOrder): void
@@ -58,31 +56,68 @@ final class PuzzleVariantGenerator
         $this->shuffleClueOrder = $shuffleClueOrder;
     }
 
-    private function getIdentityMap () : array
+    private function getIdentityMap(): array
     {
-        return  [
-            'nationalities' => array_combine(array_keys($this->generateData['dictionary']['nationalities']), array_keys($this->generateData['dictionary']['nationalities'])),
-            'colors'        => array_combine(array_keys($this->generateData['dictionary']['colors']), array_keys($this->generateData['dictionary']['colors'])),
-            'animals'       => array_merge(array_combine(array_keys($this->generateData['dictionary']['animals']), array_keys($this->generateData['dictionary']['animals'])), ['fisch' => 'fisch']),
-            'drinks'        => array_combine(array_keys($this->generateData['dictionary']['drinks']), array_keys($this->generateData['dictionary']['drinks'])),
-            'sports'        => array_combine(array_keys($this->generateData['dictionary']['sports']), array_keys($this->generateData['dictionary']['sports'])),
-        ];
+        $map = [];
+
+        foreach ($this->variantSettings['categories'] as $category => $settings) {
+            $items = array_keys($this->masterData['dictionary'][$category]);
+            $map[$category] = array_combine($items, $items);
+
+            foreach ($settings['fixedItems'] ?? [] as $fixedItem) {
+                $map[$category][$fixedItem] = $fixedItem;
+            }
+        }
+
+        return $map;
     }
 
-    private function buildVariant (array $map)
+    private function getVariantMaps(array $categories): array
     {
-        $newSolution = array_map(function ($items) use ($map) {
-            return [
-                $map['nationalities'][$items[0]],
-                $map['colors'][$items[1]],
-                $map['animals'][$items[2]],
-                $map['drinks'][$items[3]],
-                $map['sports'][$items[4]],
-            ];
-        }, $this->generateData['baseSolution']);
+        if ($categories === []) {
+            return [];
+        }
 
-        $cluesDe = $this->getLangClues('de', $this->generateData['dictionary'], $map);
-        $cluesEn = $this->getLangClues('en', $this->generateData['dictionary'], $map);
+        $maps = [$this->getIdentityMap()];
+
+        foreach ($categories as $category) {
+            $items = array_keys($this->masterData['dictionary'][$category]);
+            $categoryMappings = $this->createCategoryMappings($items);
+
+            foreach ($this->variantSettings['categories'][$category]['fixedItems'] ?? [] as $fixedItem) {
+                foreach ($categoryMappings as &$mapping) {
+                    $mapping[$fixedItem] = $fixedItem;
+                }
+                unset($mapping);
+            }
+
+            $expandedMaps = [];
+            foreach ($maps as $map) {
+                foreach ($categoryMappings as $categoryMapping) {
+                    $variantMap = $map;
+                    $variantMap[$category] = $categoryMapping;
+                    $expandedMaps[] = $variantMap;
+                }
+            }
+            $maps = $expandedMaps;
+        }
+
+        return $maps;
+    }
+
+    private function buildVariant(array $map): array
+    {
+        $newSolution = [];
+        foreach ($this->masterData['baseSolution'] as $house => $items) {
+            foreach ($this->variantSettings['categories'] as $category => $settings) {
+                $index = $settings['solutionIndex'];
+                $items[$index] = $map[$category][$items[$index]] ?? $items[$index];
+            }
+            $newSolution[$house] = array_values($items);
+        }
+
+        $cluesDe = $this->getLangClues('de', $this->masterData['dictionary'], $map);
+        $cluesEn = $this->getLangClues('en', $this->masterData['dictionary'], $map);
 
         if ($this->shuffleClueOrder) {
             $cluesDe = $this->getShuffleLangClues($cluesDe);
@@ -215,10 +250,82 @@ final class PuzzleVariantGenerator
         ];
     }
 
-    private function createCategoryMapping(array $keys): array
+    private function createCategoryMappings(array $keys): array
     {
-        $shuffled = $keys;
-        shuffle($shuffled);
-        return array_combine($keys, $shuffled);
+        $mappings = [];
+
+        foreach ($this->getPermutations($keys) as $permutation) {
+            $mappings[] = array_combine($keys, $permutation);
+        }
+
+        return $mappings;
+    }
+
+    private function getPermutations(array $items): array
+    {
+        if (count($items) <= 1) {
+            return [$items];
+        }
+
+        $permutations = [];
+        foreach ($items as $index => $item) {
+            $remainingItems = $items;
+            unset($remainingItems[$index]);
+
+            foreach ($this->getPermutations(array_values($remainingItems)) as $permutation) {
+                array_unshift($permutation, $item);
+                $permutations[] = $permutation;
+            }
+        }
+
+        return $permutations;
+    }
+
+    private function validateMasterData(): void
+    {
+        if (!isset($this->masterData['baseSolution']) || !is_array($this->masterData['baseSolution']) || $this->masterData['baseSolution'] === []) {
+            throw new \InvalidArgumentException('Generate data must contain a non-empty base solution.');
+        }
+
+        if (!isset($this->masterData['dictionary']) || !is_array($this->masterData['dictionary'])) {
+            throw new \InvalidArgumentException('Generate data must contain a dictionary.');
+        }
+
+        if (!isset($this->variantSettings['categories']) || !is_array($this->variantSettings['categories'])) {
+            throw new \InvalidArgumentException('Variant settings must define available categories.');
+        }
+
+        foreach ($this->variantSettings['categories'] as $category => $settings) {
+            if (!is_array($settings)) {
+                throw new \InvalidArgumentException(sprintf('Variant settings for category "%s" must be an array.', $category));
+            }
+
+            $categoryData = $this->masterData['dictionary'][$category] ?? null;
+            if (!is_array($categoryData) || $categoryData === []) {
+                throw new \InvalidArgumentException(sprintf('No master data is available for category "%s".', $category));
+            }
+
+            $index = $settings['solutionIndex'] ?? null;
+            $fixedItems = $settings['fixedItems'] ?? [];
+            foreach ($this->masterData['baseSolution'] as $house => $items) {
+                $item = is_int($index) ? ($items[$index] ?? null) : null;
+                if (!is_string($item) || (!array_key_exists($item, $categoryData) && !in_array($item, $fixedItems, true))) {
+                    throw new \InvalidArgumentException(sprintf(
+                        'Master data for category "%s" is incomplete in "%s".',
+                        $category,
+                        (string) $house,
+                    ));
+                }
+            }
+        }
+    }
+
+    private function validateCategories(array $categories): void
+    {
+        foreach ($categories as $category) {
+            if (!is_string($category) || !isset($this->variantSettings['categories'][$category])) {
+                throw new \InvalidArgumentException(sprintf('Unsupported variant category "%s".', (string) $category));
+            }
+        }
     }
 }
