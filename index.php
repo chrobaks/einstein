@@ -102,6 +102,10 @@ $View = require __DIR__ . '/backend/bootstrap.php';
                 <li><span data-trans-key="game.clues.group3.items.4"></span></li>
             </ul>
             <p><span data-trans-key="landing.tips.reminder"></span></p>
+            <h3><span data-trans-key="landing.gameHelp.title"></span></h3>
+            <p>
+                <span data-trans-key="landing.gameHelp.description"></span><br>
+            </p>
             <h3><span data-trans-key="landing.ready.title"></span></h3>
             <p>
                 <strong><span data-trans-key="landing.ready.description"></span></strong><br>

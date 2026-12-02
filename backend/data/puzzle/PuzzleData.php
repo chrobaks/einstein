@@ -42,6 +42,10 @@ return [
                     'title' => 'Die Spiel-Tipps',
                     'reminder' => 'Du findest diese Tipps auch im Spielbereich, du musst sie dir jetzt nicht merken!',
                 ],
+                'gameHelp' => [
+                    'title' => 'Die Spielhilfe',
+                    'description' => 'Du kannst für die Lösung des Rätsels auch die Spielhilfe nutzen. Sie zeigt dir an, wenn du ein Icon nicht im richtigen Haus platziert hast. Leider kommst du dann aber nicht in die Hall of Fame, wenn du mit der Spielhilfe das Rätsel löst.',
+                ],
                 'ready' => [
                     'title' => 'Und jetzt viel Spaß!',
                     'description' => 'Wenn du bereit bist dann klicke unten auf "Spiel starten"!',
@@ -210,6 +214,10 @@ return [
                 'tips' => [
                     'title' => 'The clues',
                     'reminder' => 'You can also find these clues in the game, so you do not need to memorise them now!',
+                ],
+                'gameHelp' => [
+                    'title' => 'The Game Aid',
+                    'description' => 'You can also use the in-game hint feature to help solve the puzzle. It will let you know if you have placed an icon in the wrong house. However, please note that if you use the hint feature to solve the puzzle, you will not be able to enter the Hall of Fame.',
                 ],
                 'ready' => [
                     'title' => 'Have fun!',
