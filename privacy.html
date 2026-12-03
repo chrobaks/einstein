@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title data-trans-key="privacy.pageTitle">Datenschutzerklärung / Einsteinrätsel</title>
+    <link rel="stylesheet" href="app/css/hof.css">
+    <script src="app/js/GameTranslation.js"></script>
+    <script>
+        window.onload = async () => {
+            const translation = new GameTranslation(null, {
+                langs: ['de', 'en'],
+                default: 'de',
+                fallback: 'de',
+                url: 'json/hof_translation.json'
+            });
+            try {
+                await translation.initialize();
+            } catch (error) {
+                console.error('PrivacyNoticeException:: Could not initialize page', error);
+                document.getElementById('privacyInitializationError').hidden = false;
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="header-title"><span data-trans-key="common.brand">NetCoDev :: Einsteinrätsel</span></div>
+            <div class="header-ctrl-trans"><button data-trans-value="de" class="btn ctrl-trans"><span data-trans-key="common.languages.de">Deutsch</span></button> | <button data-trans-value="en" class="btn ctrl-trans"><span data-trans-key="common.languages.en">English</span></button></div>
+        </div>
+    </div>
+    <div class="container-landingpage">
+        <div class="landingpage-content">
+            <h2><span data-trans-key="privacy.title">Datenschutzerklärung für das Einsteinrätsel</span></h2>
+            <p id="privacyInitializationError" role="alert" hidden>Die Seite konnte nicht geladen werden. Bitte lade sie erneut. / The page could not be loaded. Please reload it.</p>
+            <p><span data-trans-key="privacy.introduction"></span></p>
+
+            <h3><span data-trans-key="privacy.responsible.heading"></span></h3>
+            <p>
+                <span data-trans-key="privacy.responsible.intro"></span><br>
+                <strong><span data-trans-key="privacy.responsible.name"></span></strong><br>
+                <span data-trans-key="privacy.responsible.address"></span><br>
+                <span data-trans-key="privacy.responsible.emailLabel"></span>
+                <a href="mailto:info@netcodev.de">info@netcodev.de</a><br>
+                <a href="https://www.netcodev.de/Impressum.php" target="_blank" rel="noopener noreferrer"><span data-trans-key="privacy.responsible.imprint"></span></a>
+            </p>
+
+            <h3><span data-trans-key="privacy.server.heading"></span></h3>
+            <p><span data-trans-key="privacy.server.body"></span></p>
+            <p><span data-trans-key="privacy.server.retention"></span></p>
+
+            <h3><span data-trans-key="privacy.session.heading"></span></h3>
+            <p><span data-trans-key="privacy.session.body"></span></p>
+            <p><span data-trans-key="privacy.session.basis"></span></p>
+
+            <h3><span data-trans-key="privacy.hallOfFame.heading"></span></h3>
+            <p><span data-trans-key="privacy.hallOfFame.body"></span></p>
+            <p><span data-trans-key="privacy.hallOfFame.basis"></span></p>
+
+            <h3><span data-trans-key="privacy.recipients.heading"></span></h3>
+            <p><span data-trans-key="privacy.recipients.body"></span></p>
+
+            <h3><span data-trans-key="privacy.retention.heading"></span></h3>
+            <p><span data-trans-key="privacy.retention.body"></span></p>
+
+            <h3><span data-trans-key="privacy.rights.heading"></span></h3>
+            <p>
+                <span data-trans-key="privacy.rights.body"></span><br>
+                <a href="https://www.lda.bayern.de/de/kontakt.html" target="_blank" rel="noopener noreferrer"><span data-trans-key="privacy.rights.authority"></span></a>
+            </p>
+
+            <h3><span data-trans-key="privacy.contact.heading"></span></h3>
+            <p><span data-trans-key="privacy.contact.body"></span></p>
+
+            <p class="footer">
+                <a href="index.php"><span data-trans-key="privacy.backToGame"></span></a>
+                &nbsp;|&nbsp;
+                <a href="hof.html"><span data-trans-key="privacy.hallOfFameLink"></span></a>
+                <br><br>
+                <span data-trans-key="common.footer.shortDescription"></span><br>
+                <a href="https://www.netcodev.de" target="_blank" rel="noopener noreferrer">NetCoDev</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

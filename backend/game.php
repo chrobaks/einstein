@@ -27,7 +27,14 @@ class Game
 
     public function getUserList (): array
     {
-        return array_reverse($this->userList);
+        return array_map(
+            static fn (array $user): array => [
+                'name' => $user['name'] ?? '',
+                'date' => $user['date'] ?? '',
+                'isActive' => $user['isActive'] ?? false,
+            ],
+            array_reverse($this->userList),
+        );
     }
 
     public function getSolutionCheck (): array

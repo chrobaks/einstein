@@ -107,6 +107,11 @@ $View = require __DIR__ . '/backend/bootstrap.php';
             <p>
                 <span data-trans-html="landing.gameHelp.description"></span><br>
             </p>
+            <h3><span data-trans-key="landing.gameHelp.privacyHeading"></span></h3>
+            <p>
+                <span data-trans-key="landing.gameHelp.privacyNotice"></span>
+                <a href="privacy.html"><span data-trans-key="landing.gameHelp.privacyLink"></span></a>
+            </p>
             <h3><span data-trans-key="landing.ready.title"></span></h3>
             <p>
                 <strong><span data-trans-key="landing.ready.description"></span></strong><br>
@@ -118,6 +123,8 @@ $View = require __DIR__ . '/backend/bootstrap.php';
                 <br>&nbsp;<br>
                 <span data-trans-key="common.footer.sourceLabel"></span><br>
                 <a href="https://github.com/chrobaks/einstein" title="https://github.com/chrobaks/einstein" target="_blank">github.com/chrobaks/einstein</a>
+                <br><br>
+                <a href="privacy.html"><span data-trans-key="common.footer.privacy"></span></a>
 
             </p>
         </div>
@@ -153,6 +160,8 @@ $View = require __DIR__ . '/backend/bootstrap.php';
                 <br>&nbsp;<br>
                 <span data-trans-key="common.footer.sourceLabel"></span><br>
                 <a href="https://github.com/chrobaks/einstein" title="https://github.com/chrobaks/einstein" target="_blank">github.com/chrobaks/einstein</a>
+                <br><br>
+                <a href="privacy.html"><span data-trans-key="common.footer.privacy"></span></a>
             </p>
         </div>
     </div>

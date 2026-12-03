@@ -45,6 +45,9 @@ return [
                 'gameHelp' => [
                     'title' => 'Die Spielhilfe',
                     'description' => 'Du kannst für die Lösung des Rätsels auch die Spielhilfe nutzen. Sie zeigt dir an, wenn du ein Icon nicht im richtigen Haus platziert hast. Leider kommst du dann aber nicht in die Hall of Fame, wenn du mit der Spielhilfe das Rätsel löst.<br>Sobald du die Spielhilfe einschaltest, ist diese Regelung gültig, auch wenn du sie danach wieder deaktivierst.',
+                    'privacyHeading' => 'Datenschutzhinweis zum Spielstart',
+                    'privacyNotice' => 'Beim Aufruf der Seite wird eine technisch notwendige Session gestartet. Mit Klick auf „Spiel starten“ beginnst du eine Spielrunde. Dafür verarbeiten wir die Rätselvariante sowie, ob du die Spielhilfe verwendest und das Rätsel löst. Der Webhoster verarbeitet außerdem technische Verbindungsdaten; Web-Log-Dateien werden laut Anbieter etwa 21 Tage gespeichert.',
+                    'privacyLink' => 'Mehr dazu in der Datenschutzerklärung.',
                 ],
                 'ready' => [
                     'title' => 'Und jetzt viel Spaß!',
@@ -143,6 +146,7 @@ return [
                     'history' => 'Die erste Version wurde 2002 ohne OOP oder die heute beliebten Javascriptlibarys geschrieben, also kein JQuery oder Prototype als Hilfsmittel für die Umsetzung des Javascriptcodes. Danach verstaubte das Spiel und 2021 erwachte der Gedanke, den Code mit OOP umzusetzen, dabei mit dem aktuellen Javascriptstandard zu arbeiten und nach wie vor auf neue bekannten Errungenschaften wie Bootstrap, Vue, React oder Angular zu verzichten.',
                     'sourceLabel' => 'Hier findest du den Quellcode :',
                     'shortDescription' => 'Dieses Spiel ist eine LearningByDoing-Applikation von:',
+                    'privacy' => 'Datenschutz',
                 ],
             ],
             'registration' => [
@@ -223,6 +227,9 @@ return [
                 'gameHelp' => [
                     'title' => 'The Game Aid',
                     'description' => 'You can also use the in-game hint feature to help solve the puzzle. It will let you know if you have placed an icon in the wrong house. However, please note that if you use the hint feature to solve the puzzle, you will not be able to enter the Hall of Fame.<br>As soon as you enable the game aid, this rule comes into effect—even if you subsequently disable it again.',
+                    'privacyHeading' => 'Privacy information for starting the game',
+                    'privacyNotice' => 'A technically necessary session is started when you open the page. Clicking “Start game” begins a game attempt. To run the game, we process the puzzle variant and whether you use the game aid and solve the puzzle. The web host also processes technical connection data; according to netcodev, web log files are retained for approximately 21 days.',
+                    'privacyLink' => 'Read more in the privacy notice.',
                 ],
                 'ready' => [
                     'title' => 'Have fun!',
@@ -321,6 +328,7 @@ return [
                     'history' => 'The first version was written in 2002 without OOP or JavaScript libraries such as jQuery or Prototype. The game then gathered dust until 2021, when the idea arose to rebuild it with OOP and modern JavaScript, still without frameworks such as Bootstrap, Vue, React or Angular.',
                     'sourceLabel' => 'Find the source code here:',
                     'shortDescription' => 'This game is a learning-by-doing application by:',
+                    'privacy' => 'Privacy',
                 ],
             ],
             'registration' => [
