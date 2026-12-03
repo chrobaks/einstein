@@ -1,0 +1,152 @@
+{
+  "de": {
+    "hallOfFame": {
+      "pageTitle": "Hall of Fame / Einsteinrätsel",
+      "title": "Einsteinrätsel Hall of Fame",
+      "columns": {
+        "name": "Name",
+        "date": "Datum"
+      }
+    },
+    "common": {
+      "brand": "NetCoDev :: Einsteinrätsel",
+      "languages": {
+        "de": "Deutsch",
+        "en": "English"
+      },
+      "footer": {
+        "shortDescription": "Dieses Spiel ist eine LearningByDoing-Applikation von:",
+        "sourceLabel": "Hier findest du den Quellcode :",
+        "privacy": "Datenschutz"
+      }
+    },
+    "privacy": {
+      "pageTitle": "Datenschutzerklärung / Einsteinrätsel",
+      "title": "Datenschutzerklärung für das Einsteinrätsel",
+      "introduction": "Hier erfährst du, welche Daten beim Besuch und Spielen des Einsteinrätsels verarbeitet werden.",
+      "responsible": {
+        "heading": "Verantwortlicher",
+        "intro": "Verantwortlich für die Verarbeitung personenbezogener Daten ist:",
+        "name": "Stefan Chrobak",
+        "address": "Holzstraße 51, 80469 München, Deutschland",
+        "emailLabel": "E-Mail:",
+        "imprint": "Impressum"
+      },
+      "server": {
+        "heading": "Bereitstellung der Website und Serverprotokolle",
+        "body": "Beim Aufruf der Website verarbeitet der Webhosting-Anbieter technische Verbindungsdaten, insbesondere die IP-Adresse (abhängig von der dort eingestellten Protokollierung vollständig oder anonymisiert), den Zeitpunkt und die angeforderte Seite sowie – soweit protokolliert – Browser- und Betriebssystemangaben. Dies dient der Auslieferung der Website sowie ihrem stabilen und sicheren Betrieb. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; das berechtigte Interesse liegt im sicheren und zuverlässigen Betrieb des Angebots.",
+        "retention": "Netcodev gibt für Web-Log-Dateien eine Speicherdauer von etwa 21 Tagen an. Interne Protokolle zur Betriebssicherheit können davon abweichen."
+      },
+      "session": {
+        "heading": "Session-Cookie und Spieldaten",
+        "body": "Für das Spiel verwendet die Website ein technisch notwendiges Session-Cookie mit einer zufälligen Session-Kennung. Das Cookie verbindet die Anfragen einer Spielrunde. Auf dem Server werden dazu die Rätselvariante sowie gespeichert, ob die Spielhilfe verwendet und das Rätsel gelöst wurde. Diese Angaben dienen der Spielfunktion und der Anwendung der Hall-of-Fame-Regeln. Das Cookie wird nicht für Werbung oder Reichweitenmessung verwendet.",
+        "basis": "Rechtsgrundlage für die Verarbeitung der Spieldaten ist Art. 6 Abs. 1 lit. f DSGVO. Das berechtigte Interesse ist der Betrieb des Spiels und die faire Verwaltung der Hall of Fame. Die Session-Kennung wird nach Ende der Browsersitzung gelöscht; die zugehörigen Serverdaten werden entsprechend der Session-Konfiguration des Hosting-Anbieters vorgehalten."
+      },
+      "hallOfFame": {
+        "heading": "Einträge in der Hall of Fame",
+        "body": "Wenn du dich für die Hall of Fame anmeldest, verarbeiten wir deinen Spielernamen und deine E-Mail-Adresse. Spielername und Eintragsdatum werden in der Hall of Fame öffentlich angezeigt. Die E-Mail-Adresse wird zusammen mit dem Eintrag gespeichert, aber nicht in der Hall-of-Fame-Ansicht angezeigt. Die Angaben werden verwendet, um deine gewünschte Eintragung zu verwalten.",
+        "basis": "Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit die Verarbeitung erforderlich ist, um deine gewünschte Aufnahme in die Hall of Fame auszuführen. Du kannst die Löschung deines Eintrags jederzeit per E-Mail verlangen."
+      },
+      "recipients": {
+        "heading": "Empfänger",
+        "body": "Technische Daten werden dem Webhosting-Anbieter bekannt, der die Website und die serverseitigen Sessions bereitstellt. Der Spielername und das Eintragsdatum in der Hall of Fame sind für Besucher der Website sichtbar. Eine Übermittlung an weitere Empfänger erfolgt durch das Spiel nicht."
+      },
+      "retention": {
+        "heading": "Speicherdauer",
+        "body": "Die Hall-of-Fame-Angaben bleiben gespeichert, solange der Eintrag besteht. Du kannst die Entfernung deines Eintrags jederzeit unter info@netcodev.de anfragen. Der Webhosting-Anbieter gibt für Web-Log-Dateien eine Speicherdauer von etwa 21 Tagen an. Die konkrete Speicherdauer der serverseitigen PHP-Sessions richtet sich nach der Serverkonfiguration."
+      },
+      "rights": {
+        "heading": "Deine Rechte",
+        "body": "Du hast im Rahmen der gesetzlichen Voraussetzungen das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung sowie das Recht, einer Verarbeitung auf Grundlage berechtigter Interessen zu widersprechen. Außerdem kannst du dich bei einer Datenschutzaufsichtsbehörde beschweren.",
+        "authority": "Bayerisches Landesamt für Datenschutzaufsicht (BayLDA)",
+        "authorityLink": "https://www.lda.bayern.de/de/kontakt.html"
+      },
+      "contact": {
+        "heading": "Kontakt und Aktualität",
+        "body": "Für Fragen zum Datenschutz oder zur Löschung eines Hall-of-Fame-Eintrags kannst du dich an info@netcodev.de wenden."
+      },
+      "backToGame": "Zurück zum Spiel",
+      "hallOfFameLink": "Hall of Fame"
+    },
+    "registration": {
+      "messages": {
+        "listFailed": "Die Hall of Fame konnte nicht geladen werden. Bitte lade die Seite erneut."
+      }
+    }
+  },
+  "en": {
+    "hallOfFame": {
+      "pageTitle": "Hall of Fame / Einstein Puzzle",
+      "title": "Einstein Puzzle Hall of Fame",
+      "columns": {
+        "name": "Name",
+        "date": "Date"
+      }
+    },
+    "common": {
+      "brand": "NetCoDev :: Einstein Puzzle",
+      "languages": {
+        "de": "Deutsch",
+        "en": "English"
+      },
+      "footer": {
+        "shortDescription": "This game is a learning-by-doing application by:",
+        "sourceLabel": "Find the source code here:",
+        "privacy": "Privacy"
+      }
+    },
+    "privacy": {
+      "pageTitle": "Privacy notice / Einstein Puzzle",
+      "title": "Privacy notice for the Einstein Puzzle",
+      "introduction": "This notice explains which data is processed when you visit and play the Einstein Puzzle.",
+      "responsible": {
+        "heading": "Controller",
+        "intro": "The controller responsible for processing personal data is:",
+        "name": "Stefan Chrobak",
+        "address": "Holzstraße 51, 80469 Munich, Germany",
+        "emailLabel": "Email:",
+        "imprint": "Legal notice"
+      },
+      "server": {
+        "heading": "Website delivery and server logs",
+        "body": "When you access the website, the web host processes technical connection data, in particular your IP address (stored in full or anonymised depending on the logging setting), the time of access and the requested page, and browser and operating-system details where recorded. This supports delivery of the website and its stable and secure operation. The legal basis is Article 6(1)(f) GDPR; the legitimate interest is operating the service securely and reliably.",
+        "retention": "The webhost states a retention period of approximately 21 days for web log files. Internal logs needed for operational security may differ."
+      },
+      "session": {
+        "heading": "Session cookie and game data",
+        "body": "The game uses a technically necessary session cookie containing a random session identifier. The cookie links requests belonging to the same game attempt. The server stores the selected puzzle variant and whether game help was used and the puzzle was solved. This information supports the game and the Hall of Fame rules. The cookie is not used for advertising or audience measurement.",
+        "basis": "The legal basis for processing game data is Article 6(1)(f) GDPR. The legitimate interest is operating the game and administering the Hall of Fame fairly. The session identifier is deleted when the browser session ends; related server data is retained according to the hosting provider's session configuration."
+      },
+      "hallOfFame": {
+        "heading": "Hall of Fame entries",
+        "body": "If you register for the Hall of Fame, we process your player name and email address. Your player name and entry date are displayed publicly in the Hall of Fame. Your email address is stored with the entry but is not shown in the Hall of Fame view. The information is used to administer the entry you requested.",
+        "basis": "The legal basis is Article 6(1)(b) GDPR insofar as processing is necessary to fulfil your request to be added to the Hall of Fame. You may request deletion of your entry at any time by email."
+      },
+      "recipients": {
+        "heading": "Recipients",
+        "body": "Technical data is made available to the web host, which provides the website and server-side sessions. The player name and entry date in the Hall of Fame are visible to website visitors. The game does not disclose this information to other recipients."
+      },
+      "retention": {
+        "heading": "Retention period",
+        "body": "Hall of Fame information is stored for as long as the entry remains listed. You may request removal at any time by contacting info@netcodev.de. The webhost states that web log files are retained for approximately 21 days. The retention period for server-side PHP sessions depends on the server configuration."
+      },
+      "rights": {
+        "heading": "Your rights",
+        "body": "Subject to the legal requirements, you have the right to access, correct, erase and restrict the processing of your personal data, and to object to processing based on legitimate interests. You may also lodge a complaint with a data protection supervisory authority.",
+        "authority": "Bavarian Data Protection Authority (BayLDA)",
+        "authorityLink": "https://www.lda.bayern.de/de/kontakt.html"
+      },
+      "contact": {
+        "heading": "Contact and updates",
+        "body": "For privacy questions or requests to remove a Hall of Fame entry, contact info@netcodev.de."
+      },
+      "backToGame": "Back to the game",
+      "hallOfFameLink": "Hall of Fame"
+    },
+    "registration": {
+      "messages": {
+        "listFailed": "The Hall of Fame could not be loaded. Please reload the page."
+      }
+    }
+  }
+}

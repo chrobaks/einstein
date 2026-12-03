@@ -9,10 +9,17 @@
     <script src="app/js/GameTranslation.js"></script>
     <script>
         window.onload = async () => {
-            const translation = new GameTranslation(TRANSLATION_CONFIG);
-            if (await translation.ready) {
+            const translation = new GameTranslation(null, {
+                langs: ['de', 'en'],
+                default: 'de',
+                fallback: 'de',
+                url: 'json/hof_translation.json'
+            });
+            try {
+                await translation.initialize();
                 const InstGameRegistration = new GameRegistration({}, translation);
-            } else {
+            } catch (error) {
+                console.error('HallOfFameException:: Could not initialize page', error);
                 document.getElementById('hofInitializationError').hidden = false;
             }
         };
@@ -42,6 +49,8 @@
                 <br>&nbsp;<br>
                 <span data-trans-key="common.footer.sourceLabel">Hier findest du den Quellcode :</span><br>
                 <a href="https://github.com/chrobaks/einstein" title="https://github.com/chrobaks/einstein" target="_blank">github.com/chrobaks/einstein</a>
+                <br><br>
+                <a href="privacy.html"><span data-trans-key="common.footer.privacy">Datenschutz</span></a>
             </p>
         </div>
     </div>

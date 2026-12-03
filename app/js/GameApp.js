@@ -13,10 +13,16 @@ class GameApp
     gameDialog;
     container;
     translationHandler;
+    gameAttemptId;
+    helpUsed = false;
+    helpUsedOnServer = false;
+    helpTrackingRequest = null;
 
-    constructor (translationHandler, GAME_CONF, AppProxy)
+    constructor (translationHandler,puzzleVariantId, GAME_CONF, AppProxy, gameAttemptId)
     {
         this.translationHandler = translationHandler;
+        this.puzzleVariantId = puzzleVariantId;
+        this.gameAttemptId = gameAttemptId;
         this.appProxy = AppProxy;
         this.setConfig(...GAME_CONF);
         this.setGameProxy();
@@ -67,6 +73,10 @@ class GameApp
                         // obj is boolean
                         this.setEventClickGameButton(obj);
                         break;
+                    case 'toggleGameHelp':
+                        // obj is boolean
+                        this.setEventToggleGameHelp(obj);
+                        break;
                     case 'setListItemDisplay':
                         // obj can be STRING or OBJECT {category,value} | {dataset:{category,value}}
                         this.setEventListItemDisplay(obj);
@@ -75,16 +85,22 @@ class GameApp
                         // obj is empty string
                         this.appProxy.setEvent('gameEventShowRegistration', true);
                         break;
+                    case 'eventShowHelpUsedDialog':
+                        this.gameDialog.showSolvedWithHelp();
+                        break;
                     case 'eventShowDialog':
                         // obj is number
                         this.gameDialog.showDialog(obj);
+                        break;
+                    case 'eventShowRequestError':
+                        this.gameDialog.showRequestError();
                         break;
                     case 'eventSetErrorCount':
                         // obj is integer
                         this.helpButton.setErrorCounter(obj);
                         break;
                     case 'clickButtonDialog':
-                        this.gameButton.container.dispatchEvent(new Event('click'));
+                        this.appProxy.setEvent('gameEventNewAttempt', true);
                         break;
                 }
                 return true;
@@ -102,7 +118,51 @@ class GameApp
             this.itemBoard.setActiveBoardIcon(obj);
         }
         this.gameInfo.setContent('', '');
-        this.itemBoard.setBoardErrorCount();
+        const helpTrackingRequest = this.helpButton.playWithHelp && this.itemBoard.hasAssignedItems()
+            ? this.markHelpUsed()
+            : null;
+        this.itemBoard.setBoardErrorCount(helpTrackingRequest);
+    }
+
+    setEventToggleGameHelp (isActive)
+    {
+        if (isActive && this.itemBoard.hasAssignedItems()) {
+            this.markHelpUsed();
+        }
+    }
+
+    markHelpUsed ()
+    {
+        this.helpUsed = true;
+        if (this.helpUsedOnServer) {return Promise.resolve(true);}
+        if (this.helpTrackingRequest) {return this.helpTrackingRequest;}
+        if (!this.gameAttemptId) {return Promise.resolve(false);}
+
+        this.helpTrackingRequest = fetch('backend/game.php', {
+            method: 'post',
+            body: JSON.stringify({
+                act: 'markHelpUsed',
+                gameAttemptId: this.gameAttemptId,
+            }),
+            headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+        })
+            .then(async (response) => {
+                const data = await response.json();
+                if (!response.ok || data?.code !== 'helpUsedRecorded') {
+                    throw new Error(data?.code ?? `HTTP ${response.status}`);
+                }
+                this.helpUsedOnServer = true;
+                return true;
+            })
+            .catch((error) => {
+                console.error('Error marking game help as used:', error.message);
+                return false;
+            })
+            .finally(() => {
+                this.helpTrackingRequest = null;
+            });
+
+        return this.helpTrackingRequest;
     }
 
     setEventClickItem (key, obj)
@@ -113,7 +173,10 @@ class GameApp
         this.gameInfo.setContent('value', obj.dataset.value);
         if (key === 'clickBoardItem' && obj.dataset.category === 'color') {
             this.itemBoard.setActiveBoardColor(GameUi.config.colorFilter['default']);
-            this.itemBoard.setBoardErrorCount();
+            const helpTrackingRequest = this.helpButton.playWithHelp && this.itemBoard.hasAssignedItems()
+                ? this.markHelpUsed()
+                : null;
+            this.itemBoard.setBoardErrorCount(helpTrackingRequest);
         } else if (key === 'clickCategoryItem' && !this.gameButton.gameIsStart) {
             this.gameButton.container.dispatchEvent(new Event('click'));
         }
@@ -124,9 +187,25 @@ class GameApp
         const contentKey = (obj) ? 'notice' : 'instruction';
         this.gameInstruction.setContent(contentKey);
         if (!obj) {
-            this.itemBoard.resetBoard();
-            this.itemBoard.setBoardErrorCount();
+            this.appProxy.setEvent('gameEventNewAttempt', true);
         }
+    }
+
+    applyNewAttempt (attemptData)
+    {
+        this.puzzleVariantId = attemptData.puzzleVariantId;
+        this.gameAttemptId = attemptData.gameAttemptId;
+        this.itemBoard.puzzleVariantId = attemptData.puzzleVariantId;
+        this.itemBoard.gameAttemptId = attemptData.gameAttemptId;
+        this.itemBoard.resetBoard();
+        this.gameButton.setGameIsStart(false);
+        this.helpButton.reset();
+        this.gameInfo.setContent('', '');
+        this.gameInstruction.setContent('instruction');
+        this.gameDialog.hide();
+        this.helpUsed = false;
+        this.helpUsedOnServer = false;
+        this.helpTrackingRequest = null;
     }
 
     setEventListItemDisplay (obj)
@@ -143,7 +222,7 @@ class GameApp
     {
         try {
             this.itemCategory = new ItemCategory(this.gameProxy);
-            this.itemBoard = new ItemBoard(this.gameProxy);
+            this.itemBoard = new ItemBoard(this.gameProxy, this.puzzleVariantId, this.gameAttemptId);
             this.dragItem = new DragItem(this.gameProxy);
             this.gameButton = new GameButton(this.gameProxy, this.translationHandler);
             this.helpButton = new HelpButton(this.gameProxy, this.translationHandler);
@@ -242,9 +321,11 @@ class ItemBoard
     container;
     activeBoard;
 
-    constructor(gameProxy)
+    constructor(gameProxy, puzzleVariantId, gameAttemptId)
     {
         this.gameProxy = gameProxy;
+        this.puzzleVariantId = puzzleVariantId;
+        this.gameAttemptId = gameAttemptId;
         this.container = GameUi.getElement("div", 'container-game-board');
         this.activeBoard = null;
 
@@ -349,7 +430,7 @@ class ItemBoard
         return img;
     }
 
-    setBoardErrorCount ()
+    setBoardErrorCount (helpTrackingRequest = null)
     {
         const houseList = this.container.querySelectorAll(`.house`);
         let formData = [];
@@ -365,35 +446,65 @@ class ItemBoard
             });
         });
 
-        this.setSolutionRequest(formData);
+        formData['gameAttemptId'] = this.gameAttemptId;
+        this.setSolutionRequest(formData, helpTrackingRequest);
     }
 
-    setSolutionRequest (formData)
+    setSolutionRequest (formData, helpTrackingRequest = null)
     {
         formData["act"] = "solution";
+        formData["puzzleVariantId"] = this.puzzleVariantId;
 
-        fetch('backend/game.php', {
-            method: 'post',
-            body: JSON.stringify(GameUi.formPostData(formData)),
-            headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
-        })
-            .then((res) => res.json())
+        const sendSolutionRequest = () => fetch('backend/game.php', {
+                method: 'post',
+                body: JSON.stringify(GameUi.formPostData(formData)),
+                headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+            })
+            .then(async (res) => {
+                const data = await res.json();
+                if (!res.ok || data?.status === 'error') {
+                    throw new Error(data?.code ?? `HTTP ${res.status}`);
+                }
+                return data;
+            })
             .then((data) => {
                 if (data?.matches !== undefined && data.matches*1 === 25) {
                     if (data.errors*1 === 0) {
-                        this.gameProxy.setEvent('eventShowGratulation', '');
+                        if (data.outcome === 'solvedWithHelp') {
+                            this.gameProxy.setEvent('eventShowHelpUsedDialog', '');
+                        } else if (data.outcome === 'solved') {
+                            this.gameProxy.setEvent('eventShowGratulation', '');
+                        } else {
+                            throw new Error('Unexpected successful solution outcome');
+                        }
                     } else {
                         this.gameProxy.setEvent('eventShowDialog', data.errors);
                     }
                 } else if (data?.errors !== undefined) {
                     this.gameProxy.setEvent('eventSetErrorCount', data.errors*1);
+                } else {
+                    throw new Error('Unexpected solution response');
                 }
             })
             .catch((error) => {
                 if (typeof error !== 'undefined') {
                     console.error("Error GameAppRequest: " + error.message);
                 }
+                this.gameProxy.setEvent('eventShowRequestError', '');
             });
+
+        if (helpTrackingRequest) {
+            helpTrackingRequest.then((isRecorded) => {
+                if (!isRecorded) {
+                    this.gameProxy.setEvent('eventShowRequestError', '');
+                    return;
+                }
+                sendSolutionRequest();
+            });
+            return;
+        }
+
+        sendSolutionRequest();
     }
 
     resetBoard ()
@@ -413,6 +524,12 @@ class ItemBoard
                 }
             });
         });
+    }
+
+    hasAssignedItems ()
+    {
+        return [...this.container.querySelectorAll('.house img.house-icon')]
+            .some(img => img.style.display === 'block');
     }
 }
 
@@ -493,6 +610,12 @@ class GameButton
             this.setContent();
         });
     }
+
+    setGameIsStart(isStarted)
+    {
+        this.gameIsStart = isStarted;
+        this.setContent();
+    }
 }
 
 class HelpButton
@@ -559,6 +682,7 @@ class HelpButton
                     this.secondLayer.classList.remove('active');
                     this.firstLayer.classList.add('active');
                 }
+                this.gameProxy.setEvent('toggleGameHelp', this.playWithHelp);
 
             });
         });
@@ -568,6 +692,14 @@ class HelpButton
     {
         this.errorCount = errorCount;
         this.errorCountContainer.textContent = errorCount;
+    }
+
+    reset()
+    {
+        this.playWithHelp = false;
+        this.firstLayer.classList.add('active');
+        this.secondLayer.classList.remove('active');
+        this.setErrorCounter(0);
     }
 
     updateTranslations ()
@@ -705,6 +837,8 @@ class GameDialog
     gameProxy;
     translationHandler;
     errorCount = null;
+    requestError = false;
+    solvedWithHelp = false;
     errorHeading;
     reassurance;
     description;
@@ -747,19 +881,50 @@ class GameDialog
 
     showDialog (errors)
     {
+        this.requestError = false;
+        this.solvedWithHelp = false;
         this.errorCount = errors;
         this.updateTranslations();
         this.container.style.display = 'block';
     }
 
+    showSolvedWithHelp ()
+    {
+        this.requestError = false;
+        this.solvedWithHelp = true;
+        this.errorCount = null;
+        this.updateTranslations();
+        this.container.style.display = 'block';
+    }
+
+    showRequestError ()
+    {
+        this.requestError = true;
+        this.solvedWithHelp = false;
+        this.errorCount = null;
+        this.updateTranslations();
+        this.container.style.display = 'block';
+    }
+
+    hide()
+    {
+        this.container.style.display = 'none';
+    }
+
     updateTranslations ()
     {
-        this.reassurance.textContent = this.translationHandler.getText('game.dialog.reassurance');
-        this.description.textContent = this.translationHandler.getText('game.dialog.description');
+        this.reassurance.textContent = this.requestError
+            ? this.translationHandler.getText('registration.messages.requestFailed')
+            : this.solvedWithHelp ? '' : this.translationHandler.getText('game.dialog.reassurance');
+        this.description.innerHTML = this.requestError || this.solvedWithHelp
+            ? this.solvedWithHelp ? this.translationHandler.getText('game.dialog.solvedWithHelp.description') : ''
+            : this.translationHandler.getText('game.dialog.description');
         this.retryButton.textContent = this.translationHandler.getText('game.dialog.retry');
-        this.errorHeading.textContent = this.errorCount === null ? '' : this.translationHandler.getText(
-            `game.dialog.errorCount.${this.errorCount === 1 ? 'one' : 'other'}`,
-            {count: this.errorCount}
-        );
+        this.errorHeading.textContent = this.solvedWithHelp
+            ? this.translationHandler.getText('game.dialog.solvedWithHelp.heading')
+            : this.errorCount === null ? '' : this.translationHandler.getText(
+                `game.dialog.errorCount.${this.errorCount === 1 ? 'one' : 'other'}`,
+                {count: this.errorCount}
+            );
     }
 }

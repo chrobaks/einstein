@@ -30,7 +30,7 @@ body {
     margin: 0;
     padding: 0;
     font-family: Verdana, Arial sans-serif;
-    font-size: 12px;
+    font-size: 14px;
     background-image: url('../../image/background.png');
     background-repeat: repeat;
 }
@@ -146,7 +146,7 @@ a.btn-green {
     background: var(--color-transparent);
     display: block;
     overflow: auto;
-    font-size: 14px;
+    font-size: 16px;
 }
 
 .landingpage-content a {
@@ -453,10 +453,11 @@ a.btn-green {
 .game-instruction ul {
     padding: 5px 13px;
     margin: 0;
+    font-size: 16px;
 }
 
 .game-instruction .instruction-section b {
-    font-size: 11px;
+    font-size: 14px;
 }
 
 /*
