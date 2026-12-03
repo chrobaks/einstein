@@ -453,10 +453,11 @@ a.btn-green {
 .game-instruction ul {
     padding: 5px 13px;
     margin: 0;
+    font-size: 16px;
 }
 
 .game-instruction .instruction-section b {
-    font-size: 11px;
+    font-size: 14px;
 }
 
 /*
