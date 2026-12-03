@@ -20,6 +20,7 @@ $View = require __DIR__ . '/backend/bootstrap.php';
         window.onload = () => {
             const AppConfig = {
                 'puzzleVariantId'   : '<?=$View['puzzleVariantId'];?>',
+                'gameAttemptId'     : '<?=$View['gameAttemptId'];?>',
                 'puzzleJsonId'      : '<?=$View['puzzleJsonId'];?>',
                 'translationConfig' : <?=$View['translationConfig'];?>,
                 'gameConf'          : GAME_CONF,
@@ -104,7 +105,7 @@ $View = require __DIR__ . '/backend/bootstrap.php';
             <p><span data-trans-key="landing.tips.reminder"></span></p>
             <h3><span data-trans-key="landing.gameHelp.title"></span></h3>
             <p>
-                <span data-trans-key="landing.gameHelp.description"></span><br>
+                <span data-trans-html="landing.gameHelp.description"></span><br>
             </p>
             <h3><span data-trans-key="landing.ready.title"></span></h3>
             <p>

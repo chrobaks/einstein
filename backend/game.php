@@ -1,5 +1,12 @@
 <?php
 
+use Backend\Service\GameSession;
+use Backend\Service\PuzzleDataProvider;
+
+require_once __DIR__ . '/Service/GameSession.php';
+require_once __DIR__ . '/Service/PuzzleDataProvider.php';
+require_once __DIR__ . '/config/config_default.php';
+
 class Game
 {
     private array $userList;
@@ -28,6 +35,22 @@ class Game
         $errors = 0;
         $matches = 0;
 
+        $gameAttemptId = $_POST['gameAttemptId'] ?? null;
+        if (!is_string($gameAttemptId) || trim($gameAttemptId) === '') {
+            return [
+                'status' => 'error',
+                'code' => 'missingGameAttemptId',
+            ];
+        }
+
+        $attempt = GameSession::getAttempt($gameAttemptId);
+        if ($attempt === null) {
+            return [
+                'status' => 'error',
+                'code' => 'unknownGameAttempt',
+            ];
+        }
+
         $puzzleVariantId = $_POST['puzzleVariantId'] ?? null;
         if (!is_string($puzzleVariantId) || trim($puzzleVariantId) === '') {
             return [
@@ -44,8 +67,15 @@ class Game
             ];
         }
 
+        if (($attempt['puzzleVariantId'] ?? null) !== $puzzleVariantId) {
+            return [
+                'status' => 'error',
+                'code' => 'gameAttemptVariantMismatch',
+            ];
+        }
+
         foreach ($_POST as $key => $values) {
-            if ($key === 'act' || $key === 'puzzleVariantId') {
+            if ($key === 'act' || $key === 'puzzleVariantId' || $key === 'gameAttemptId') {
                 continue;
             }
 
@@ -76,11 +106,31 @@ class Game
             }
         }
 
+        if ($matches === 25 && $errors === 0) {
+            GameSession::markSolved($gameAttemptId);
+
+            return [
+                'errors' => $errors,
+                'matches' => $matches,
+                'outcome' => ($attempt['helpUsed'] ?? true) ? 'solvedWithHelp' : 'solved',
+            ];
+        }
+
         return ["errors" => $errors, "matches" => $matches];
     }
 
     public function setUser (): array
     {
+        $gameAttemptId = $_POST['gameAttemptId'] ?? null;
+        $attempt = is_string($gameAttemptId) ? GameSession::getAttempt($gameAttemptId) : null;
+
+        if ($attempt === null || ($attempt['solved'] ?? false) !== true || ($attempt['helpUsed'] ?? true) !== false) {
+            return [
+                'status' => 'error',
+                'code' => 'notEligible',
+            ];
+        }
+
         $user = [
             "name" => "",
             "email" => "",
@@ -120,6 +170,40 @@ class Game
         return $response;
     }
 
+    private function createNewAttempt(): array
+    {
+        $previousAttemptId = $_POST['gameAttemptId'] ?? null;
+        $previousAttempt = is_string($previousAttemptId)
+            ? GameSession::getAttempt($previousAttemptId)
+            : null;
+        if ($previousAttempt === null) {
+            return ['status' => 'error', 'code' => 'unknownGameAttempt'];
+        }
+
+        $language = $_POST['language'] ?? null;
+        if (!is_string($language) || !in_array($language, \Backend\config\APP_SUPPORTED_LANGUAGES, true)) {
+            return ['status' => 'error', 'code' => 'invalidLanguage'];
+        }
+
+        $puzzleData = require __DIR__ . '/data/puzzle/PuzzleData.php';
+        $puzzleVariants = require __DIR__ . '/data/puzzle/PuzzleVariants.php';
+        $puzzleData = array_merge($puzzleData, $puzzleVariants);
+        $provider = new PuzzleDataProvider(
+            $language,
+            $puzzleData,
+            $previousAttempt['puzzleVariantId'] ?? null,
+        );
+        $newAttemptId = GameSession::createAttempt($provider->getPuzzleVariantId());
+
+        return [
+            'status' => 'success',
+            'code' => 'attemptCreated',
+            'gameAttemptId' => $newAttemptId,
+            'puzzleVariantId' => $provider->getPuzzleVariantId(),
+            'translations' => $provider->getPuzzlePayload(),
+        ];
+    }
+
     public function setRequest (): void
     {
         $this->setValidPost();
@@ -130,6 +214,19 @@ class Game
             $this->sendJson($this->getUserList());
         } else if ($postAction !== '') {
             switch ($postAction) {
+                case 'markHelpUsed':
+                    $attemptId = $_POST['gameAttemptId'] ?? null;
+                    $isMarked = is_string($attemptId) && GameSession::markHelpUsed($attemptId);
+                    $response = $isMarked
+                        ? ['status' => 'success', 'code' => 'helpUsedRecorded']
+                        : ['status' => 'error', 'code' => 'unknownGameAttempt'];
+                    $this->sendJson($response, $isMarked ? 200 : 409);
+                    break;
+                case 'newAttempt':
+                    $response = $this->createNewAttempt();
+                    $statusCode = ($response['status'] ?? 'error') === 'success' ? 200 : 400;
+                    $this->sendJson($response, $statusCode);
+                    break;
                 case 'userForm':
                     $this->sendJson($this->setUser());
                     break;

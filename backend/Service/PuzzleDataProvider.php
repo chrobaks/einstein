@@ -13,20 +13,18 @@ class PuzzleDataProvider
     private array $puzzleData;
     private string $puzzleVariantId;
     
-    public function __construct(string $language, array $puzzleData)
+    public function __construct(string $language, array $puzzleData, ?string $excludedVariantId = null)
     {
         $this->language = $language;
         $this->puzzleData = $puzzleData;
-        $this->puzzleVariantId = $this->selectPuzzleVariantId();
+        $this->puzzleVariantId = $this->selectPuzzleVariantId($excludedVariantId);
     }
     
     public function getPuzzleData(): string
     {
-        $payload = $this->buildTranslationPayload();
-
         try {
             return json_encode(
-                $payload,
+                $this->getPuzzlePayload(),
                 JSON_HEX_TAG
                 | JSON_HEX_AMP
                 | JSON_HEX_APOS
@@ -42,6 +40,11 @@ class PuzzleDataProvider
         }
     }
 
+    public function getPuzzlePayload(): array
+    {
+        return $this->buildTranslationPayload();
+    }
+
     public function getPuzzleJsonId(): string
     {
         return 'puzzleJsonId-' . date('Y-m-d_H:i:s');
@@ -52,7 +55,7 @@ class PuzzleDataProvider
         return $this->puzzleVariantId;
     }
 
-    private function selectPuzzleVariantId(): string
+    private function selectPuzzleVariantId(?string $excludedVariantId = null): string
     {
         $variants = $this->puzzleData['variants'] ?? [];
         $sharedTranslations = $this->puzzleData['shared'] ?? [];
@@ -89,6 +92,14 @@ class PuzzleDataProvider
             throw new RuntimeException(
                 sprintf('No puzzle variant is available for language "%s".', $this->language),
             );
+        }
+
+        $otherVariantIds = array_values(array_filter(
+            $availableVariantIds,
+            static fn (string $variantId): bool => $variantId !== $excludedVariantId,
+        ));
+        if ($otherVariantIds !== []) {
+            $availableVariantIds = $otherVariantIds;
         }
 
         $selectedIndex = random_int(0, count($availableVariantIds) - 1);

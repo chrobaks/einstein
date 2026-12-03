@@ -5,10 +5,11 @@ class GameRegistration
     formMsg;
     userList;
 
-    constructor (AppProxy, translationHandler)
+    constructor (AppProxy, translationHandler, gameAttemptId)
     {
         this.appProxy = AppProxy;
         this.translationHandler = translationHandler;
+        this.gameAttemptId = gameAttemptId;
         this.messageCode = null;
         this.container = document.getElementById('GameRegistration');
         this.formMsg = this.container.querySelector('.form-msg');
@@ -45,6 +46,7 @@ class GameRegistration
             const form = document.forms['formUser'];
             const formData = [];
             formData["act"] = "userForm";
+            formData["gameAttemptId"] = this.gameAttemptId;
             formData["name"] = form['name'].value.trim();
             formData["email"] = form['email'].value.trim();
 
@@ -67,7 +69,12 @@ class GameRegistration
             });
             if (!response.ok) {throw new Error(`HTTP ${response.status}`);}
             const data = await response.json();
-            const expectedStatus = {success: 'success', invalid: 'error', saveFailed: 'error'};
+            const expectedStatus = {
+                success: 'success',
+                invalid: 'error',
+                saveFailed: 'error',
+                notEligible: 'error',
+            };
             if (!data || !Object.prototype.hasOwnProperty.call(expectedStatus, data.code)
                 || data.status !== expectedStatus[data.code]) {
                 throw new Error('Invalid registration response');

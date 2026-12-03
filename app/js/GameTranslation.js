@@ -89,6 +89,31 @@ class GameTranslation
         return translations;
     }
 
+    async replacePuzzleTranslations(translations)
+    {
+        if (!translations || typeof translations !== 'object' || Array.isArray(translations)
+            || !this.hasDictionaryForEveryLanguage(translations)) {
+            throw new Error('TranslationException:: New puzzle translations are incomplete');
+        }
+
+        const jsonElement = document.getElementById(this.jsonId);
+        if (!jsonElement) {
+            throw new Error(`TranslationException:: JSON element "${this.jsonId}" was not found`);
+        }
+        jsonElement.textContent = JSON.stringify(translations);
+        const refreshedTranslations = await this.loadTranslations();
+        this.translations = refreshedTranslations;
+        this.hasLanguageMap = true;
+        this.translatePage();
+        this.languageListeners.forEach(listener => {
+            try {
+                listener(this.lang);
+            } catch (error) {
+                console.error('TranslationException:: Language change listener failed', error);
+            }
+        });
+    }
+
     getInitialLanguage()
     {
         const pageLanguage = document.documentElement.lang;

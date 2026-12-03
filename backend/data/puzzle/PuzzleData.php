@@ -44,7 +44,7 @@ return [
                 ],
                 'gameHelp' => [
                     'title' => 'Die Spielhilfe',
-                    'description' => 'Du kannst für die Lösung des Rätsels auch die Spielhilfe nutzen. Sie zeigt dir an, wenn du ein Icon nicht im richtigen Haus platziert hast. Leider kommst du dann aber nicht in die Hall of Fame, wenn du mit der Spielhilfe das Rätsel löst.',
+                    'description' => 'Du kannst für die Lösung des Rätsels auch die Spielhilfe nutzen. Sie zeigt dir an, wenn du ein Icon nicht im richtigen Haus platziert hast. Leider kommst du dann aber nicht in die Hall of Fame, wenn du mit der Spielhilfe das Rätsel löst.<br>Sobald du die Spielhilfe einschaltest, ist diese Regelung gültig, auch wenn du sie danach wieder deaktivierst.',
                 ],
                 'ready' => [
                     'title' => 'Und jetzt viel Spaß!',
@@ -121,6 +121,10 @@ return [
                     'reassurance' => 'Das macht nichts!',
                     'description' => 'Angeblich meinte Einstein mit „nicht lösen“, dass nur 2% der Weltbevölkerung nicht aufgeben. Sie werden das Rätsel lösen, indem sie aus ihren Fehlern lernen!',
                     'retry' => 'Ich versuche es nochmal!',
+                    'solvedWithHelp' => [
+                        'heading' => 'Du hast das Rätsel gelöst!',
+                        'description' => 'Du hast das Rätsel gelöst, aber dabei die Spielhilfe benutzt. Um in die <b>Hall of Fame</b> aufgenommen zu werden, musst du es jetzt noch einmal ohne Spielhilfe lösen. Du schaffst das!',
+                    ],
                     'errorCount' => [
                         'one' => 'Du hast {count} Fehler gemacht.',
                         'other' => 'Du hast {count} Fehler gemacht.',
@@ -164,6 +168,7 @@ return [
                     'success' => 'Du wurdest erfolgreich in die Hall of Fame aufgenommen.',
                     'invalid' => 'Deine Daten sind nicht korrekt.',
                     'saveFailed' => 'Die Daten konnten nicht gespeichert werden.',
+                    'notEligible' => 'Diese Spielrunde ist nicht für die Hall of Fame zugelassen.',
                     'requestFailed' => 'Die Anfrage konnte nicht abgeschlossen werden. Bitte versuche es erneut.',
                     'listFailed' => 'Die Hall of Fame konnte nicht geladen werden. Bitte lade die Seite erneut.',
                 ],
@@ -217,7 +222,7 @@ return [
                 ],
                 'gameHelp' => [
                     'title' => 'The Game Aid',
-                    'description' => 'You can also use the in-game hint feature to help solve the puzzle. It will let you know if you have placed an icon in the wrong house. However, please note that if you use the hint feature to solve the puzzle, you will not be able to enter the Hall of Fame.',
+                    'description' => 'You can also use the in-game hint feature to help solve the puzzle. It will let you know if you have placed an icon in the wrong house. However, please note that if you use the hint feature to solve the puzzle, you will not be able to enter the Hall of Fame.<br>As soon as you enable the game aid, this rule comes into effect—even if you subsequently disable it again.',
                 ],
                 'ready' => [
                     'title' => 'Have fun!',
@@ -294,6 +299,10 @@ return [
                     'reassurance' => 'That’s OK!',
                     'description' => 'Perhaps Einstein meant that only 2% of the world’s population would not give up. They will solve the puzzle by learning from their mistakes!',
                     'retry' => 'I’ll try again!',
+                    'solvedWithHelp' => [
+                        'heading' => 'You solved the puzzle!',
+                        'description' => 'You have solved the puzzle, but you used a hint to do so. To be added to the <b>Hall of Fame</b>, you must now solve it again without any hints. You can do it!',
+                    ],
                     'errorCount' => [
                         'one' => 'You made {count} mistake.',
                         'other' => 'You made {count} mistakes.',
@@ -337,6 +346,7 @@ return [
                     'success' => 'You have been added to the Hall of Fame.',
                     'invalid' => 'Your details are not valid.',
                     'saveFailed' => 'Your details could not be saved.',
+                    'notEligible' => 'This game attempt is not eligible for the Hall of Fame.',
                     'requestFailed' => 'The request could not be completed. Please try again.',
                     'listFailed' => 'The Hall of Fame could not be loaded. Please reload the page.',
                 ],
