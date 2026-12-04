@@ -45,9 +45,12 @@ return [
                 'gameHelp' => [
                     'title' => 'Die Spielhilfe',
                     'description' => 'Du kannst für die Lösung des Rätsels auch die Spielhilfe nutzen. Sie zeigt dir an, wenn du ein Icon nicht im richtigen Haus platziert hast. Leider kommst du dann aber nicht in die Hall of Fame, wenn du mit der Spielhilfe das Rätsel löst.<br>Sobald du die Spielhilfe einschaltest, ist diese Regelung gültig, auch wenn du sie danach wieder deaktivierst.',
-                    'privacyHeading' => 'Datenschutzhinweis zum Spielstart',
-                    'privacyNotice' => 'Beim Aufruf der Seite wird eine technisch notwendige Session gestartet. Mit Klick auf „Spiel starten“ beginnst du eine Spielrunde. Dafür verarbeiten wir die Rätselvariante sowie, ob du die Spielhilfe verwendest und das Rätsel löst. Der Webhoster verarbeitet außerdem technische Verbindungsdaten; Web-Log-Dateien werden laut Anbieter etwa 21 Tage gespeichert.',
-                    'privacyLink' => 'Mehr dazu in der Datenschutzerklärung.',
+
+                ],
+                'privacy' => [
+                    'title' => 'Datenschutzhinweis zum Spielstart',
+                    'description' => 'Beim Aufruf der Seite wird eine technisch notwendige Session gestartet. Mit Klick auf „Spiel starten“ beginnst du eine Spielrunde. Dafür verarbeiten wir die Rätselvariante sowie, ob du die Spielhilfe verwendest und das Rätsel löst. Der Webhoster verarbeitet außerdem technische Verbindungsdaten; Web-Log-Dateien werden laut Anbieter etwa 21 Tage gespeichert.',
+                    'link' => 'Mehr dazu in der Datenschutzerklärung.',
                 ],
                 'ready' => [
                     'title' => 'Und jetzt viel Spaß!',
@@ -60,10 +63,6 @@ return [
                     'stop' => 'Beenden',
                 ],
                 'instructions' => [
-                    'origin' => [
-                        'title' => 'Wer hat das Spiel erfunden?',
-                        'text' => 'Angeblich verfasste Albert Einstein dieses Rätsel im letzten Jahrhundert. Er soll behauptet haben, 98% der Weltbevölkerung seien nicht in der Lage, es zu lösen. Viel Spass beim Ausprobieren!!!',
-                    ],
                     'goal' => [
                         'title' => 'Wie löse ich das Rätsel?',
                         'text' => 'Finden Sie heraus, zu welchem Haus der Fisch gehört. Mit einem Klick auf START bekommen Sie die für die Lösung benötigten Tipps.',
@@ -79,6 +78,10 @@ return [
                     'restart' => [
                         'title' => 'Wie starte ich das Spiel neu?',
                         'text' => 'Mit einem Klick auf BEENDEN werden alle gesetzten Icons aus den Häusern entfernt.',
+                    ],
+                    'gameHelp' => [
+                        'title' => 'Die Spielhilfe',
+                        'text' => 'Du kannst für die Lösung des Rätsels auch die Spielhilfe nutzen. Sie zeigt dir an, wenn du ein Icon nicht im richtigen Haus platziert hast.<br>Leider kommst du dann aber nicht in die Hall of Fame, wenn du mit der Spielhilfe das Rätsel löst. Sobald du die Spielhilfe einschaltest, ist diese Regelung gültig, auch wenn du sie danach wieder deaktivierst.',
                     ],
                 ],
                 'help' => [
@@ -226,10 +229,12 @@ return [
                 ],
                 'gameHelp' => [
                     'title' => 'The Game Aid',
-                    'description' => 'You can also use the in-game hint feature to help solve the puzzle. It will let you know if you have placed an icon in the wrong house. However, please note that if you use the hint feature to solve the puzzle, you will not be able to enter the Hall of Fame.<br>As soon as you enable the game aid, this rule comes into effect—even if you subsequently disable it again.',
-                    'privacyHeading' => 'Privacy information for starting the game',
-                    'privacyNotice' => 'A technically necessary session is started when you open the page. Clicking “Start game” begins a game attempt. To run the game, we process the puzzle variant and whether you use the game aid and solve the puzzle. The web host also processes technical connection data; according to netcodev, web log files are retained for approximately 21 days.',
-                    'privacyLink' => 'Read more in the privacy notice.',
+                    'description' => 'You can also use the in-game hint feature to help solve the puzzle. It will let you know if you have placed an icon in the wrong house.<br>However, please note that if you use the hint feature to solve the puzzle, you will not be able to enter the Hall of Fame.<br>As soon as you enable the game aid, this rule comes into effect—even if you subsequently disable it again.',
+                ],
+                'privacy' => [
+                    'title' => 'Privacy information for starting the game',
+                    'description' => 'A technically necessary session is started when you open the page. Clicking “Start game” begins a game attempt. To run the game, we process the puzzle variant and whether you use the game aid and solve the puzzle. The web host also processes technical connection data; according to netcodev, web log files are retained for approximately 21 days.',
+                    'link' => 'Read more in the privacy notice.',
                 ],
                 'ready' => [
                     'title' => 'Have fun!',
@@ -242,10 +247,6 @@ return [
                     'stop' => 'End game',
                 ],
                 'instructions' => [
-                    'origin' => [
-                        'title' => 'Who invented the puzzle?',
-                        'text' => 'Albert Einstein is said to have devised this puzzle in the last century. He supposedly claimed that 98% of the world’s population would be unable to solve it. Have fun trying!',
-                    ],
                     'goal' => [
                         'title' => 'How do I solve the puzzle?',
                         'text' => 'Find out which house has the fish. Click START to see the clues needed to solve the puzzle.',
@@ -261,6 +262,10 @@ return [
                     'restart' => [
                         'title' => 'How do I restart the game?',
                         'text' => 'Click END GAME to remove all placed icons from the houses.',
+                    ],
+                    'gameHelp' => [
+                        'title' => 'The Game Aid',
+                        'text' => 'You can also use the in-game hint feature to help solve the puzzle. It will let you know if you have placed an icon in the wrong house.<br>However, please note that if you use the hint feature to solve the puzzle, you will not be able to enter the Hall of Fame.<br>As soon as you enable the game aid, this rule comes into effect—even if you subsequently disable it again.',
                     ],
                 ],
                 'help' => [

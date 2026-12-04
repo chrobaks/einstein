@@ -1,6 +1,6 @@
 const IMAGES = {
     'image' : [
-        'game_bg.png',
+        'game_bg_new.png',
         'bg_house.gif',
         'dachtop_default.gif',
         'dachtop_gruen.gif',
@@ -15,7 +15,7 @@ const IMAGES = {
         'dachcenter_blau.gif',
         'dachcenter_weiss.gif',
         'bg_item.gif',
-        'bg_textfield.gif',
+        'bg_textfield_new.png',
     ],
     'items': [
         'icon_daenemark.gif',

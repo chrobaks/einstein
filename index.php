@@ -7,6 +7,7 @@ $View = require __DIR__ . '/backend/bootstrap.php';
 <head>
     <meta charset="UTF-8">
     <title data-trans-key="landing.pageTitle"></title>
+    <link rel="icon" href="image/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="app/css/app.css">
     <script src="app/js/GameConfig.js"></script>
     <script src="app/js/GameUi.js"></script>
@@ -107,10 +108,10 @@ $View = require __DIR__ . '/backend/bootstrap.php';
             <p>
                 <span data-trans-html="landing.gameHelp.description"></span><br>
             </p>
-            <h3><span data-trans-key="landing.gameHelp.privacyHeading"></span></h3>
+            <h3><span data-trans-key="landing.privacy.title"></span></h3>
             <p>
-                <span data-trans-key="landing.gameHelp.privacyNotice"></span>
-                <a href="privacy.html"><span data-trans-key="landing.gameHelp.privacyLink"></span></a>
+                <span data-trans-key="landing.privacy.description"></span>
+                <a href="privacy.html"><span data-trans-key="landing.privacy.link"></span></a>
             </p>
             <h3><span data-trans-key="landing.ready.title"></span></h3>
             <p>

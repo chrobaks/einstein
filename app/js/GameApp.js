@@ -244,9 +244,11 @@ class GameApp
         this.container.append(this.gameDialog.container);
 
         this.container.addEventListener('mousemove', event => {
+            const rect = this.container.getBoundingClientRect();
+
             GameUi.setMousePos({
-                x: (event.clientX - 20) - this.container.offsetLeft,
-                y: (event.clientY - 20) - this.container.offsetTop
+                x: event.clientX - rect.left - 20,
+                y: event.clientY - rect.top - 20,
             });
             this.dragItem.setIconDragPos();
         });
@@ -306,7 +308,15 @@ class ItemCategory
         img.setAttribute('data-category', key);
         img.setAttribute('data-value', val);
         img.style.top = topPos + 'px';
-        img.addEventListener('mousedown', () => {
+        img.addEventListener('mousedown', event => {
+            const gameContainer = this.container.closest('.container-game');
+            const rect = gameContainer.getBoundingClientRect();
+
+            GameUi.setMousePos({
+                x: event.clientX - rect.left - 20,
+                y: event.clientY - rect.top - 20,
+            });
+
             this.gameProxy.setEvent('clickCategoryItem', img);
             img.style.display = 'none';
         });
@@ -372,7 +382,7 @@ class ItemBoard
 
     setActiveBoard ()
     {
-        const top = [282,465];
+        const top = [525,695];
         const houses = this.container.querySelectorAll('.house');
         let houseIndex = -1;
         if (GameUi.mousePos.y >= top[0] && GameUi.mousePos.y <= top[1]) {
@@ -753,7 +763,7 @@ class GameInstruction
         const scrollLeft = this.scrollContainer.scrollLeft;
         const isInstruction = this.contentKey === 'instruction';
         const keys = isInstruction
-            ? ['origin', 'goal', 'assign', 'check', 'restart']
+            ? ['goal', 'assign', 'check', 'restart','gameHelp']
             : ['group1', 'group2', 'group3'];
         this.contentContainer.replaceChildren();
         keys.forEach(key => {
@@ -764,7 +774,7 @@ class GameInstruction
             const br = document.createElement('br');
             const text = GameUi.getElement(isInstruction ? 'span' : 'ul', '');
             if (isInstruction) {
-                text.textContent = this.translationHandler.getText(`${prefix}.text`);
+                text.innerHTML = this.translationHandler.getText(`${prefix}.text`);
             } else {
                 for (let index = 0; index < 5; index++) {
                     const item = GameUi.getElement('li', '');

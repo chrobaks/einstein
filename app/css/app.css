@@ -197,10 +197,10 @@ a.btn-green {
 .container-game {
     display: none;
     width: 790px;
-    height: 490px;
+    height: 740px;
     margin: 20px auto 0;
     position: relative;
-    background: url('../../image/game_bg.png') no-repeat left top;
+    background: url('../../image/game_bg_new.png') no-repeat left top;
 }
 
 /*
@@ -212,8 +212,8 @@ a.btn-green {
 .container-game-items {
     display: flex;
     position: absolute;
-    top: 30px;
-    left: 287px;
+    top: 280px;
+    left: 537px;
 }
 
 .game-items-category {
@@ -248,7 +248,7 @@ a.btn-green {
     margin: 0 auto;
     padding: 3px 0 0 12px;
     position: absolute;
-    top: 277px;
+    top: 525px;
     left: 33px;
     background: url('../../image/bg_house.gif') no-repeat left top;
 }
@@ -328,7 +328,6 @@ a.btn-green {
     width: 100px;
     height: 18px;
     color: var(--color-white);
-    line-height: 1.6;
     text-align: center;
 }
 
@@ -433,15 +432,15 @@ a.btn-green {
     position: absolute;
     top: 28px;
     left: 33px;
-    width: 224px;
-    height: 203px;
+    width: 474px;
+    height: 453px;
     overflow: hidden;
-    background: url('../../image/bg_textfield.gif') no-repeat left top;
+    background: url('../../image/bg_textfield_new.png') no-repeat left top;
 }
 
 .container-game-instruction div.scroll {
-    width: 224px;
-    height: 203px;
+    width: 474px;
+    height: 453px;
     overflow: auto;
 }
 
