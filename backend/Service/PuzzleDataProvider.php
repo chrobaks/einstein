@@ -12,6 +12,7 @@ class PuzzleDataProvider
     private string $language;
     private array $puzzleData;
     private string $puzzleVariantId;
+    private ?array $payload = null;
     
     public function __construct(string $language, array $puzzleData, ?string $excludedVariantId = null)
     {
@@ -42,7 +43,7 @@ class PuzzleDataProvider
 
     public function getPuzzlePayload(): array
     {
-        return $this->buildTranslationPayload();
+        return $this->payload ??= $this->buildTranslationPayload();
     }
 
     public function getPuzzleJsonId(): string
