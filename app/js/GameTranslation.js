@@ -27,7 +27,10 @@ class GameTranslation
         this.activeBtn = null;
 
         this.initBtnEvent();
-        this.translatePage();
+        // PHP already rendered the puzzle page. Standalone pages load their text by URL.
+        if (this.jsonId === null) {
+            this.translatePage();
+        }
 
         return true;
     }
@@ -81,11 +84,6 @@ class GameTranslation
             throw new Error('TranslationException:: Translation data must be an object');
         }
 
-        if (this.hasDictionaryForEveryLanguage(translations)) {
-            return translations;
-        }
-
-        // PuzzleDataProvider serves the selected locale as the JSON root object.
         return translations;
     }
 
@@ -104,7 +102,7 @@ class GameTranslation
         const refreshedTranslations = await this.loadTranslations();
         this.translations = refreshedTranslations;
         this.hasLanguageMap = true;
-        this.translatePage();
+        this.translateText('[data-trans-key^="game.clues."]');
         this.languageListeners.forEach(listener => {
             try {
                 listener(this.lang);
@@ -156,13 +154,18 @@ class GameTranslation
         });
     }
 
-    translatePage()
+    translateText(selector)
     {
-        if (!this.isReady) {return;}
-        document.querySelectorAll('[data-trans-key]').forEach(element => {
+        document.querySelectorAll(selector).forEach(element => {
             const text = this.getPageTranslation(element.dataset.transKey);
             if (typeof text === 'string') {element.textContent = text;}
         });
+    }
+
+    translatePage()
+    {
+        if (!this.isReady) {return;}
+        this.translateText('[data-trans-key]');
         // HTML is limited to editorial markup from the maintained translation data.
         document.querySelectorAll('[data-trans-html]').forEach(element => {
             const html = this.getPageTranslation(element.dataset.transHtml);
@@ -204,6 +207,7 @@ class GameTranslation
 
         this.listBtn.forEach(element => {
             const transValue = element.dataset.transValue;
+            element.setAttribute('aria-pressed', String(transValue === this.lang));
             if (this.lang === transValue && this.isValidLang(this.lang)) {
                 this.initActiveBtn(element);
             }

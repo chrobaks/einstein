@@ -138,7 +138,13 @@ kept in page memory and are not persisted across reloads.
 For the puzzle page, `index.php` receives the selected language and JSON element
 ID from `backend/bootstrap.php`. The embedded payload contains the complete
 `de`/`en` dictionary for the selected variant. `GameTranslation` reads that
-payload by element ID. The Hall of Fame uses its own `hof_translation.json` URL
+payload by element ID. PHP renders the initial title, introduction, clues and
+registration using `PageTranslation` and the same dictionary. Plain text is
+escaped. Only trusted editorial markup uses `htmlSpan()`. JavaScript leaves
+these nodes intact until a language switch. A new attempt refreshes only
+the clue bindings and dynamic game components.
+
+The Hall of Fame uses its own `hof_translation.json` URL
 in its inline initialization config.
 
 `MainApp.ready` resolves to a boolean. Initialization waits for
