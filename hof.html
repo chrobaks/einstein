@@ -9,8 +9,14 @@
     <script src="app/js/GameTranslation.js"></script>
     <script>
         window.onload = async () => {
+            const params = new URLSearchParams(window.location.search);
+            const lang = params.get('lang');
+            const langs = ['de', 'en'];
+            if (langs.includes(lang)) {
+                document.documentElement.lang = lang;
+            }
             const translation = new GameTranslation(null, {
-                langs: ['de', 'en'],
+                langs: langs,
                 default: 'de',
                 fallback: 'de',
                 url: 'json/hof_translation.json'

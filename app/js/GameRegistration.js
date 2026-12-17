@@ -14,7 +14,7 @@ class GameRegistration
         this.container = document.getElementById('GameRegistration');
         this.formMsg = this.container.querySelector('.form-msg');
         this.btnSubmit = this.container.querySelector('button.btn-submit');
-        this.btnHof = this.container.querySelector('button.btn-hof');
+        this.btnHof = this.container.querySelector('a.btn-hof');
         this.translationHandler.onLanguageChange(() => this.updateTranslations());
         if (this.container.querySelector('tbody')) {
             this.setUserList();
@@ -23,6 +23,8 @@ class GameRegistration
         if (this.btnSubmit) {
             this.btnSubmit.addEventListener('click', () => this.setUser());
         }
+
+        this.updateTranslations();
     }
 
     async setUserList ()
@@ -97,6 +99,10 @@ class GameRegistration
         if (this.formMsg) {
             this.formMsg.textContent = this.messageCode
                 ? this.translationHandler.getText(`registration.messages.${this.messageCode}`) : '';
+        }
+
+        if (this.btnHof) {
+            this.btnHof.href = `hof.html?lang=${this.translationHandler.lang}`;
         }
     }
 
