@@ -9,6 +9,7 @@ $page = $View['pageTranslation'];
     <meta charset="UTF-8">
     <title data-trans-key="landing.pageTitle"><?= $page->text('landing.pageTitle') ?></title>
     <link rel="icon" href="image/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="app/css/main.css">
     <link rel="stylesheet" href="app/css/app.css">
     <script src="app/js/GameConfig.js"></script>
     <script src="app/js/GameUi.js"></script>

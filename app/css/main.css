@@ -1,0 +1,192 @@
+/*
+# -----------------------------
+# Color variables
+# -----------------------------
+*/
+
+:root {
+    --color-action: #FD4703;
+    --color-success: #00CC00;
+    --color-white: #ffffff;
+    --color-text-button: #f5f5f5;
+    --color-text-light: #e6e6e6;
+    --color-text-house: #f8f8f8;
+    --color-muted: #999999;
+    --color-border: #cccccc;
+    --color-help-background: #669999;
+    --color-header-background: rgba(255, 255, 255, 0.2);
+    --color-overlay-background: rgba(255, 255, 255, 0.4);
+    --color-item-background: rgba(255, 255, 255, 0.5);
+    --color-transparent: transparent;
+}
+
+/*
+# -----------------------------
+# Base styles
+# -----------------------------
+*/
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Verdana, Arial, sans-serif;
+    font-size: 14px;
+    background: var(--color-transparent) url('../../image/background.png') repeat;
+}
+
+/*
+# -----------------------------
+# Shared buttons and utilities
+# -----------------------------
+*/
+
+button.btn,
+a.btn {
+    background-color: var(--color-action);
+    color: var(--color-text-button);
+    text-align: center;
+    padding: 5px 15px;
+    border: 0;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 7px;
+}
+
+a.btn {
+    display: inline-block;
+    padding: 3px 15px !important;
+}
+
+a.btn-green {
+    background-color: var(--color-success);
+    color: var(--color-white) !important;
+    font-size: 11px;
+    text-decoration: none;
+}
+
+.clearB {
+    margin: 0;
+    padding: 0;
+    clear: both;
+}
+
+.txt-green {
+    color: var(--color-success);
+}
+
+.txt-bold {
+    font-weight: bold;
+}
+
+/*
+# -----------------------------
+# Header and language controls
+# -----------------------------
+*/
+
+.header {
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px 0;
+    background-color: var(--color-header-background);
+    color: var(--color-text-light);
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    width: 790px;
+    margin: 0 auto;
+}
+
+.header div.header-title {
+    padding-left: 20px;
+    font-size: 24px;
+}
+
+.header div.header-ctrl-trans {
+    padding-right: 20px;
+    font-size: 18px;
+}
+
+.header div.header-ctrl-trans .ctrl-trans {
+    cursor: pointer;
+}
+
+.header div.header-ctrl-trans .ctrl-trans.active-trans {
+    background-color: var(--color-success);
+    color: var(--color-white) !important;
+}
+
+/*
+# -----------------------------
+# Landing page
+# -----------------------------
+*/
+
+.container-landingpage {
+    position: relative;
+    margin: 20px auto 0;
+    border: 0;
+    width: 790px;
+    height: 738px;
+    background: var(--color-white) url('../../image/intro_bg_new.png') no-repeat;
+    display: block;
+}
+
+.landingpage-content {
+    position: absolute;
+    top: 30px;
+    left: 35px;
+    margin: 0;
+    border: 0;
+    width: 722px;
+    height: 638px;
+    background: var(--color-transparent);
+    display: block;
+    overflow: auto;
+    font-size: 15px;
+}
+
+.landingpage-content a {
+    color: var(--color-success);
+}
+
+.landingpage-content ul {
+    list-style: none;
+    margin: 0;
+    padding: 20px 120px 10px 30px;
+}
+
+.landingpage-content li {
+    line-height: 1.9em;
+}
+
+.landingpage-content p {
+    padding: 5px 120px 10px 30px;
+    line-height: 1.5em;
+}
+
+.landingpage-content h2,
+.landingpage-content h3 {
+    padding: 20px 120px 0 30px;
+    color: var(--color-success);
+}
+
+.landingpage-content .footer {
+    padding-top: 40px !important;
+    padding-bottom: 40px !important;
+    color: var(--color-muted);
+}
+
+/*
+# -----------------------------
+# Registration and tables
+# -----------------------------
+*/
+
+#GameRegistration .form-msg {
+    margin-left: 30px;
+    color: var(--color-action);
+    padding-top: 10px;
+}
